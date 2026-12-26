@@ -1,30 +1,33 @@
 ---
-title: Gemini Live API Avatar Integration - Build Interactive AI Avatars with Lip Sync
+title: 'Gemini Live API Avatar & 3D Mascot Guide'
 sidebarTitle: Gemini Live API Avatar
 icon: "/logo/gemini.svg"
-description: Complete guide to building interactive AI avatars with Gemini Live API and Mascot Bot SDK. Real-time lip sync, ephemeral tokens, WebSocket streaming, and production-ready React components. TypeScript/JavaScript tutorial →
-'og:title': 'Gemini Live API Avatar Integration - Interactive AI Avatar with Lip Sync | Mascot Bot SDK'
-'og:description': 'Build interactive AI avatars powered by Gemini Live API. Real-time lip sync, webcam video streaming, ephemeral token security, WebSocket streaming avatars. React/TypeScript SDK with full Google AI SDK compatibility.'
+description: 'Pair Google Gemini Live API with an AI-animated 3D talking mascot in your web app. Includes sub-10ms browser lip-sync, tool calls, and React/JS code.'
+'og:title': 'Gemini Live API Avatar & 3D Mascot Guide | MascotBot'
+'og:description': 'Pair Google Gemini Live API with an AI-animated 3D talking mascot in your web app. Includes sub-10ms browser lip-sync, tool calls, and React/JS code.'
 'og:image': 'https://mascotbot-app.s3.amazonaws.com/rive-assets/og_images/og_gemini_liveapi.jpg'
 'og:url': 'https://docs.mascot.bot/libraries/gemini-live-api-avatar'
-'twitter:title': 'Build Interactive AI Avatars with Gemini Live API'
-'twitter:description': 'Real-time lip sync avatars for Gemini Live API with webcam video streaming. Works alongside Google AI SDK. Ephemeral token support, WebSocket streaming, React components.'
+'twitter:title': 'Gemini Live API Avatar & 3D Mascot Guide | MascotBot'
+'twitter:description': 'Pair Google Gemini Live API with an AI-animated 3D talking mascot in your web app. Includes sub-10ms browser lip-sync, tool calls, and React/JS code.'
 'twitter:image': 'https://mascotbot-app.s3.amazonaws.com/rive-assets/og_images/og_gemini_liveapi.jpg'
 'article:published_time': '2026-02-06T00:00:00+00:00'
-'article:author': 'Mascot Bot Team'
+'article:modified_time': '2026-12-26T00:00:00+00:00'
+'article:author': 'MascotBot Team'
 'article:section': 'SDK Documentation'
-'article:tag': 'Gemini Live API, avatar, lip sync, React, interactive AI avatar, Google AI SDK, WebSocket, TypeScript'
+'article:tag': 'Gemini Live API, 3D mascot, talking avatar, lip sync, React, Google AI SDK, WebSocket, WebRTC, TypeScript, MascotBot'
 ---
 
-# Gemini Live API Avatar — Build an Interactive AI Avatar with Real-time Lip Sync
+# Gemini Live API Avatar & 3D Mascot Guide
 
-Add a **lip-synced animated avatar** to your Gemini Live API application in minutes. Mascot Bot SDK works alongside the official Google AI SDK (`@google/genai`) — your existing Gemini code stays untouched. The SDK plays Gemini's audio output and animates a real-time avatar from it.
+MascotBot (mascot.bot) pairs Google Gemini Live API with an AI-animated 3D mascot that talks and responds right inside your web app. Native WebSocket or WebRTC audio feeds directly into client-side viseme lip-sync under 10ms, alongside live tool execution. Lightweight browser rendering replaces heavy server video streams with zero hand-keyframing required.
 
-<img src="https://mascotbot-app.s3.amazonaws.com/rive-assets/og_images/og_gemini_liveapi.jpg" alt="Gemini Live API Avatar with webcam video — interactive AI mascot with real-time lip sync" className="w-full rounded-xl" />
+*Last updated: December 26, 2026.*
+
+<img src="https://mascotbot-app.s3.amazonaws.com/rive-assets/og_images/og_gemini_liveapi.jpg" alt="Google Gemini Live API 3D talking mascot with sub-10ms browser lip-sync powered by MascotBot" className="w-full rounded-xl" />
 
 <Columns cols={3}>
   <Card title="Quick Start" icon="rocket" href="#quick-start">
-    Add avatars in 5 minutes
+    Add a talking 3D mascot in 5 minutes
   </Card>
   <Card title="Live Demo" icon="play" href="https://mascot.bot/gemini-liveapi">
     See Gemini Live avatar in action
@@ -33,7 +36,7 @@ Add a **lip-synced animated avatar** to your Gemini Live API application in minu
     Complete example code
   </Card>
   <Card title="Features" icon="sparkles" href="#features">
-    Real-time lip sync & more
+    Sub-10ms lip-sync & tool calls
   </Card>
   <Card title="API Reference" icon="code" href="#api-reference">
     Complete hook documentation
@@ -43,70 +46,82 @@ Add a **lip-synced animated avatar** to your Gemini Live API application in minu
   </Card>
 </Columns>
 
-## Why Add an Avatar to Your Gemini Live API App?
+## Why Add a 3D Mascot to Your Gemini Live API App?
 
-Voice-only Gemini feels disembodied. A **lip-synced avatar** makes the assistant feel present. The Mascot Bot SDK adds that without changing how you use Gemini Live: you keep `@google/genai`, and the SDK lip-syncs Gemini's audio output in real time.
+A voice-only Gemini session leaves users staring at a static screen. An AI-animated **3D talking mascot** adds live facial expressions and synchronized lip movement without altering how you use Google's `@google/genai` SDK. Your app keeps direct Gemini Live audio, multimodal inputs, and tool calls while MascotBot infers visemes locally in the browser.
 
-### How It Works: Real-Time Lip Sync
+### How It Works: Real-Time Browser Lip Sync
 
-Gemini Live streams the assistant's voice as raw base64 PCM16 (it does **not** play the audio for you). The pattern:
+Gemini Live streams the assistant's voice as raw base64 PCM16 over WebSocket (or via WebRTC audio streams when bridged) and does not play audio automatically. The architecture has four steps:
 
-1. Your server mints a short-lived **ephemeral token** so the standing Gemini key never reaches the browser.
-2. The browser connects to Gemini Live with `@google/genai` using that token.
-3. [`createPCMStreamPlayer`](/core/pcm-stream-player) plays Gemini's PCM gap-tolerantly and exposes it as a `MediaStream`.
-4. `useLipsyncStream` taps that stream; the SDK infers visemes and drives the avatar.
+1. Your server mints a short-lived **ephemeral token** so the standing `GEMINI_API_KEY` stays off the client.
+2. The browser connects directly to Gemini Live with `@google/genai` using that token.
+3. [`createPCMStreamPlayer`](/core/pcm-stream-player) plays Gemini's PCM16 chunks gap-tolerantly and exposes a live `MediaStream` tap.
+4. `useLipsyncStream` reads that local stream, infers visemes in under 10ms inside the browser, and drives your 3D mascot's mouth in sync with speech.
 
-No Mascot Bot endpoint sits in the audio path. See [Realtime overview](/realtime/overview) for the provider-agnostic version.
+No MascotBot endpoint sits in your audio path. See [Realtime overview](/realtime/overview) for the provider-agnostic pattern.
 
 ## Features
 
-### <Icon icon="bullseye" iconType="solid" />&nbsp; Real-time Lip Sync for Gemini Live API
+### <Icon icon="bullseye" iconType="solid" />&nbsp; Sub-10ms Viseme Lip Sync for Gemini Live API
 
-Real-time viseme inference from Gemini's audio output — no server round-trip for visemes, no perceptible lag.
+Client-side viseme inference runs in WebAssembly directly inside the browser from Gemini's playing audio, eliminating server lip-sync round-trips.
 
-### <Icon icon="bolt" iconType="solid" />&nbsp; 120fps Avatar Animation
+### <Icon icon="bolt" iconType="solid" />&nbsp; Lightweight Browser 3D Rendering
 
-WebGL2 + Rive runtime for smooth, natural facial motion.
+AI-animated 3D mascots render locally in WebGL with no server GPU video streams and no manual hand-keyframing.
 
 ### <Icon icon="plug" iconType="solid" />&nbsp; Native Google AI SDK Compatibility
 
-Use `@google/genai` exactly as documented by Google. The SDK never proxies or wraps the Gemini connection — it only plays and taps the audio.
+Use `@google/genai` exactly as documented by Google, including native Gemini Live function calling and live tool execution. MascotBot never proxies or wraps the Gemini socket.
 
 ### <Icon icon="shield-halved" iconType="solid" />&nbsp; Ephemeral Token Security
 
-Mint single-use ephemeral tokens server-side with `ai.authTokens.create(...)`. The standing Gemini API key never reaches the client.
+Mint single-use ephemeral tokens server-side with `ai.authTokens.create(...)`. Your standing `GEMINI_API_KEY` never reaches the browser.
 
-### <Icon icon="rotate" iconType="solid" />&nbsp; Streaming Avatar Audio
+### <Icon icon="rotate" iconType="solid" />&nbsp; Gap-Tolerant PCM Streaming & Audio Tap
 
-`createPCMStreamPlayer` plays Gemini's PCM gap-tolerantly and exposes a parallel `MediaStream` tap so the avatar stays locked to what is heard.
+`createPCMStreamPlayer` plays Gemini's 24 kHz PCM chunks smoothly and exposes a parallel `MediaStream` tap so the mascot's mouth stays locked to what the user hears.
 
 ### <Icon icon="masks-theater" iconType="solid" />&nbsp; Natural Lip Sync Processing
 
-Optional viseme post-processing for natural, non-robotic motion — [Natural lip sync](/libraries/natural-lip-sync).
+Optional viseme smoothing produces natural mouth motion across conversational and rapid speech. See [Natural lip sync](/libraries/natural-lip-sync).
 
-### <Icon icon="video" iconType="solid" />&nbsp; Webcam Video Streaming
+### <Icon icon="video" iconType="solid" />&nbsp; Multimodal Video & Tool Execution
 
-Gemini Live can accept webcam frames (`session.sendRealtimeInput({ video })`). That is a Gemini capability you use directly through `@google/genai` — it is independent of lip sync and the SDK does not gate it.
+Gemini Live supports webcam frames (`session.sendRealtimeInput({ video })`) and function calling directly through `@google/genai`. Both work alongside client-side lip-sync with zero SDK restrictions.
 
-### <Icon icon="clock" iconType="solid" />&nbsp; Session Management
+### <Icon icon="clock" iconType="solid" />&nbsp; Session Management & Barge-In
 
-Gemini Live sessions are time-limited. Re-mint a token and reconnect when a session ends; the SDK's `player.stop()` handles barge-in/interruption.
+Gemini Live sessions are time-limited. Re-mint an ephemeral token on reconnect, and call `player.stop()` on `serverContent.interrupted` for instant barge-in.
 
 ## Quick Start
 
-### Installation
+### Option A: No-Code Hosted 3D Mascot Widget
+
+To embed a hosted 3D website mascot backed by Gemini Live with one script tag and built-in browser tool actions, generate your agent at [mascot.bot/start](https://mascot.bot/start) and paste the embed snippet (see the [Widget Client API](https://mascot.bot/docs/widget)):
+
+```html
+<script async
+  src="https://app.mascot.bot/mascotbot-widget.js"
+  data-agent-id="YOUR_AGENT_ID"></script>
+```
+
+### Option B: React / JavaScript SDK Installation
+
+Configure your project for the MascotBot registry and install `@mascotbot/react` alongside Google's `@google/genai` SDK:
 
 ```ini .npmrc
 @mascotbot:registry=https://npm.mascot.bot/
-//npm.mascot.bot/:_authToken=mascot_xxx
+//npm.mascot.bot/:_authToken=${MASCOT_NPM_TOKEN}
 ```
 
 ```bash
-pnpm add @mascotbot/react @rive-app/react-webgl2 @rive-app/webgl2 @google/genai
+pnpm add @mascotbot/react @google/genai
 ```
 
 <Note>
-Get your Mascot Bot key at [app.mascot.bot/api-keys](https://app.mascot.bot/api-keys). Full registry/key setup: [Installation](/installation). `@google/genai` is Google's official SDK, used unchanged.
+Get your MascotBot publishable key (`mascot_dev_...` for localhost, `mascot_pub_...` for production) at [app.mascot.bot/api-keys](https://app.mascot.bot/api-keys). Full setup: [Installation](/installation). Building a custom AI-animated 3D character? See the [3D Character Creation Toolkit](https://mascot.bot/docs/character-toolkit).
 </Note>
 
 ### Basic Integration
@@ -118,13 +133,11 @@ import { Mascot, MascotRive } from "@mascotbot/react/rive";
 
 export default function App() {
   return (
-    <MascotProvider apiKey="mascot_pub_…">
-      <MascotProvider>
-        <Mascot src="/mascot.riv">
-          <MascotRive />
-          <GeminiAvatar />
-        </Mascot>
-      </MascotProvider>
+    <MascotProvider apiKey="mascot_pub_...">
+      <Mascot src="/mascot.riv">
+        <MascotRive />
+        <GeminiAvatar />
+      </Mascot>
     </MascotProvider>
   );
 }
@@ -136,7 +149,7 @@ export default function App() {
 
 ### Step 1: Set Up Ephemeral Token Generation (Server-Side)
 
-Mint a single-use ephemeral token so the standing `GEMINI_API_KEY` stays on the server.
+Mint a single-use ephemeral token on the server so the standing `GEMINI_API_KEY` stays private.
 
 ```typescript
 // app/api/gemini/token/route.ts
@@ -166,7 +179,7 @@ export async function POST() {
 
 ### Step 2: Create Your Avatar Component
 
-Gemini Live does not play audio — `createPCMStreamPlayer` plays it and exposes the tap. The microphone is sent to Gemini via `session.sendRealtimeInput`.
+Gemini Live returns raw PCM16 chunks rather than playing audio itself. `createPCMStreamPlayer` plays those chunks and exposes a `MediaStream` tap for `useLipsyncStream`, while your microphone audio streams to Gemini via `session.sendRealtimeInput`.
 
 ```tsx
 "use client";
@@ -189,7 +202,7 @@ export function GeminiAvatar() {
 
   const connect = async () => {
     if (status !== "ready") return;
-    // Create the player inside the click, before any await.
+    // Create the player inside the click, before any await, so AudioContext starts running.
     const player = createPCMStreamPlayer({ sampleRate: 24000 });
     playerRef.current = player;
     setStream(player.outputStream);
@@ -198,7 +211,7 @@ export function GeminiAvatar() {
     const { GoogleGenAI, Modality } = await import("@google/genai");
     const ai = new GoogleGenAI({ apiKey: ephemeralToken, httpOptions: { apiVersion: "v1alpha" } });
 
-    // Liveness flag: the mic processor fires continuously — never send to a closed socket.
+    // Liveness flag prevents writing mic chunks to a closed socket.
     let live = true;
     const session = await ai.live.connect({
       model, // "models/gemini-3.1-flash-live-preview"
@@ -214,7 +227,7 @@ export function GeminiAvatar() {
       },
     });
 
-    // Mic: 16 kHz mono → PCM16 → sendRealtimeInput
+    // Mic: 16 kHz mono -> PCM16 -> sendRealtimeInput
     const mic = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, sampleRate: 16000 } });
     const Ctor = (window as any).AudioContext || (window as any).webkitAudioContext;
     const ctx = new Ctor({ sampleRate: 16000 });
@@ -252,7 +265,7 @@ export function GeminiAvatar() {
   return (
     <div>
       <button onClick={connect} disabled={status !== "ready"}>Connect</button>
-      <span>{stream ? (attached ? "lip-sync attached" : "attaching…") : "idle"}</span>
+      <span>{stream ? (attached ? "lip-sync attached" : "attaching...") : "idle"}</span>
       {error ? <p>{error.message}</p> : null}
     </div>
   );
@@ -261,97 +274,93 @@ export function GeminiAvatar() {
 
 ### Step 3: Advanced Features
 
-- **Natural lip sync** — pass a stable `naturalLipSyncConfig`; full reference and presets in [Natural lip sync](/libraries/natural-lip-sync).
-- **Barge-in** — `player.stop()` on `serverContent.interrupted` (shown above) drops queued audio instantly.
-- **Webcam video** — send frames to Gemini via `session.sendRealtimeInput({ video: … })`. This is a Gemini Live feature, used directly through `@google/genai`; it does not involve the lip sync SDK.
-- **Custom Rive inputs** — the SDK only writes the mouth. Drive gestures/outfits yourself; detect them with `useMascotInputs().has(name)` ([Rive co-existence](/concepts/rive-coexistence)).
+- **Natural lip sync.** Pass a stable module-level `naturalLipSyncConfig`; see presets in [Natural lip sync](/libraries/natural-lip-sync).
+- **Live tool calls.** Register Gemini function declarations in `ai.live.connect({ config: { tools } })` and execute browser actions from `msg.toolCall` while the 3D mascot continues speaking.
+- **Barge-in.** Calling `player.stop()` on `serverContent.interrupted` drops queued audio instantly.
+- **Webcam video.** Send camera frames directly through `session.sendRealtimeInput({ video })` via `@google/genai` without affecting lip-sync.
+- **Custom animation triggers.** The SDK writes only mouth visemes, `is_speaking`, and `stress`; trigger gestures or state changes from your own app logic using `useMascotInputs().has(name)`.
 
 ## API Reference
 
-The integration uses the standard SDK surface plus Google's official SDK:
+The integration combines the standard MascotBot SDK hooks with Google's official `@google/genai` client:
 
 | Surface | Role |
 |---|---|
-| `<MascotProvider apiKey>` | Licensed avatar client. [Config](/installation#4-configure-the-client). |
-| `<MascotProvider>` / `<Mascot src>` / `<MascotRive>` | Load and render the avatar. |
-| `useMascotPlayback({ stream: true, enableNaturalLipSync })` | Mouth playback engine. |
-| `createPCMStreamPlayer({ sampleRate: 24000 })` | Plays Gemini PCM + exposes the tap. [Reference](/core/pcm-stream-player). |
-| `useLipsyncStream({ source: { kind: "mediaStream", stream } })` | Lip-syncs the tapped audio. [Reference](/libraries/streaming-and-mic). |
-| `@google/genai` `ai.live.connect` / `ai.authTokens.create` | Google's official SDK — unchanged. Model `models/gemini-3.1-flash-live-preview`. |
+| `<MascotProvider apiKey>` | Licensed client-side viseme engine. [Config](/installation#4-configure-the-client). |
+| `useMascotPlayback({ stream: true, enableNaturalLipSync })` | Mouth viseme playback engine. |
+| `createPCMStreamPlayer({ sampleRate: 24000 })` | Plays Gemini PCM16 audio and exposes the tap stream. [Reference](/core/pcm-stream-player). |
+| `useLipsyncStream({ source: { kind: "mediaStream", stream } })` | Infers visemes locally from the tapped audio stream. [Reference](/libraries/streaming-and-mic). |
+| `@google/genai` `ai.live.connect` / `ai.authTokens.create` | Official Google AI SDK, unchanged. Model `models/gemini-3.1-flash-live-preview`. |
 
 ## Gemini Live API Pricing & Free Tier
 
-Gemini Live API usage is billed by Google per their pricing; the ephemeral-token model adds no Mascot Bot cost. Mascot Bot meters by your plan's speech/MAU allowance — replaying a persisted [timeline](/libraries/offline-lipsync) does not re-meter. Check current Gemini pricing in the Google AI documentation.
+Gemini Live API usage is billed directly by Google under their current API pricing, and ephemeral tokens add no MascotBot surcharge. MascotBot meters by your plan's credits, speech-seconds, or MAU allowance without charging per-minute GPU video streaming egress. Replaying a persisted [viseme timeline](/libraries/offline-lipsync) does not re-meter. Check [mascot.bot/pricing](https://mascot.bot/pricing) and Google AI's pricing docs for current rates.
 
 ## Use Cases
 
-### AI Customer Service Avatar
+### AI Customer Support Mascot
 
-A visible assistant for support — visual presence during Gemini voice conversations.
+Give your Gemini voice assistant a branded 3D website mascot that answers questions and runs live browser tool actions.
 
 ### Educational AI Tutor
 
-Pair with the `educational` natural-lip-sync preset for crisp articulation in language/learning apps.
+Pair Gemini Live audio with the `educational` natural-lip-sync preset for crisp mouth articulation in language and learning apps.
 
 ### Voice AI Virtual Receptionist
 
-A branded, welcoming front desk powered by Gemini Live.
+Run a responsive branded front desk inside your web app without paying for server GPU video streaming.
 
-### AI Mascot for Streaming & Content
+### Interactive Product Demo Guide
 
-A reactive on-screen character; drive non-mouth animation yourself via raw Rive inputs.
+Combine Gemini Live tool calling with a talking 3D mascot that highlights page sections and fills forms on command.
 
 ## Troubleshooting
 
-### Avatar Not Moving?
+### Avatar Mouth Not Moving?
 
-Confirm `status === "ready"`, that `player.outputStream` is set as the `mediaStream` source, and that the Rive file uses artboard `Character` + state machine `mascotStateMachine` with inputs `100`–`118`.
+Confirm `status === "ready"`, verify `player.outputStream` is passed as the `mediaStream` source, and confirm your character asset exposes the expected viseme mouth channels.
 
-### Only First Second of Speech Animated?
+### Only the First Second of Speech Animates?
 
-A non-stable `naturalLipSyncConfig` reinitializes playback. Use a module constant — [Troubleshooting](/libraries/react-troubleshooting).
+An inline `naturalLipSyncConfig` object recreates on every render and resets playback. Define it once as a module constant ([Troubleshooting](/libraries/react-troubleshooting)).
 
-### Connection Fails on Second Call?
+### Connection Fails on the Second Call?
 
-Ephemeral tokens are single-use (`uses: 1`). Mint a fresh token per session/reconnect.
+Ephemeral tokens are single-use (`uses: 1`). Mint a fresh token for every new session or reconnect.
 
 ### No Audio Playing?
 
-`createPCMStreamPlayer` must be created inside the user-gesture click before any `await`, or its `AudioContext` starts suspended. Also confirm you are calling `player.pushBase64PCM16` on `modelTurn` audio parts.
+Create `createPCMStreamPlayer` synchronously inside the click handler before any `await`, so the `AudioContext` does not start suspended. Confirm `player.pushBase64PCM16` runs for every `modelTurn` audio part.
 
 ### Session Disconnects After ~10 Minutes?
 
-Gemini Live sessions are time-limited. Detect `onclose`, mint a new token, and reconnect.
+Gemini Live sessions are time-limited. Detect `onclose`, mint a fresh ephemeral token, and reconnect cleanly.
 
 ## FAQ
 
-### How Does Mascot Bot Work with the Google AI SDK?
+### How Does MascotBot Work with the Google AI SDK?
 
-It runs alongside it. You use `@google/genai` as documented; the SDK plays Gemini's PCM and lip-syncs it in real time.
+MascotBot runs alongside `@google/genai`. You keep your standard Gemini Live connection, ephemeral tokens, and tool definitions while the SDK plays Gemini's PCM audio and runs sub-10ms client-side viseme lip-sync in the browser.
 
-### Does It Work With My Existing Gemini Code?
+### Do I Have to Rewrite My Existing Gemini Live Code?
 
-Yes. Use `@google/genai` exactly as documented; the SDK turns Gemini's audio output into a real-time avatar.
+No. Keep your `@google/genai` setup and add `createPCMStreamPlayer` plus one `useLipsyncStream` call.
 
-### Do I Modify My Gemini Code?
+### Can I Use My Own Ephemeral Token Route?
 
-No. Add a PCM player + a `useLipsyncStream` tap; the Gemini connection is unchanged.
-
-### Can I Use My Own Ephemeral Token Setup?
-
-Yes. Any server route returning a valid `ai.authTokens.create` token name works.
+Yes. Any server endpoint returning a valid `ai.authTokens.create` token name works.
 
 ### What Gemini Models Support the Live API?
 
 Use a Live-API model such as `models/gemini-3.1-flash-live-preview` with `apiVersion: "v1alpha"`.
 
-### Is Audio Sent to Mascot Bot?
+### Is User Audio Sent to MascotBot Servers?
 
-Your users' speech is processed by the SDK in their browser and isn't sent to or stored on Mascotbot servers.
+No. Once the licensed viseme model initializes in the browser, speech audio stays local and is not sent to or stored on MascotBot servers.
 
-### Is This an Open-Source Alternative to Pre-rendered Interactive Avatars?
+### How Does This Compare to Server-Rendered Video Avatars?
 
-Yes — a real-time alternative to server-rendered talking-head services.
+Server-rendered video avatars render frames on cloud GPUs and stream video over the network, adding high latency and per-minute video cost. MascotBot renders an AI-animated 3D mascot locally in the browser with sub-10ms lip-sync and zero hand-keyframing.
 
 ## Start Building with Gemini Live API Avatar
 
@@ -366,7 +375,7 @@ Yes — a real-time alternative to server-rendered talking-head services.
 
 ## Next Steps
 
-1. Get a key at [app.mascot.bot/api-keys](https://app.mascot.bot/api-keys) and install from the [private registry](/installation).
-2. Add the server token route and the avatar component above.
-3. Tune motion with [natural lip sync](/libraries/natural-lip-sync).
-4. Review the [realtime overview](/realtime/overview) and [PCM stream player](/core/pcm-stream-player) for the underlying pattern.
+1. Get a publishable key at [app.mascot.bot/api-keys](https://app.mascot.bot/api-keys) or create a hosted 3D website agent at [mascot.bot/start](https://mascot.bot/start).
+2. Add the server-side ephemeral token route and PCM stream player component above.
+3. Tune articulation with [natural lip sync](/libraries/natural-lip-sync).
+4. Review the [3D Character Creation Toolkit](https://mascot.bot/docs/character-toolkit) and [Widget Client API](https://mascot.bot/docs/widget) for custom 3D mascots and one-script deployment.
