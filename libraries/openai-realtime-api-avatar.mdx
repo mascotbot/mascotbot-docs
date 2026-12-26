@@ -1,30 +1,33 @@
 ---
-title: OpenAI Realtime API Avatar — Build an Interactive Lip-Synced ChatGPT Avatar
+title: 'OpenAI Realtime API Avatar & 3D Mascot SDK'
 sidebarTitle: OpenAI Realtime API Avatar
 icon: "/logo/openai.svg"
-description: Build an interactive lip-synced avatar powered by OpenAI Realtime API. Real-time lip sync, ephemeral token security, WebSocket streaming, natural viseme processing, and production-ready React components. Open-source alternative to HeyGen, D-ID, Synthesia. TypeScript/React tutorial →
-'og:title': 'OpenAI Realtime API Avatar — Interactive Lip Sync SDK | Mascot Bot'
-'og:description': 'Build interactive ChatGPT avatars with OpenAI Realtime API and real-time lip sync. Open avatar SDK for React — ephemeral tokens, WebSocket streaming, natural viseme processing. Alternative to HeyGen & D-ID.'
+description: 'Connect OpenAI Realtime API to a talking 3D website mascot in React or JS. Get sub-10ms browser lip-sync, ephemeral tokens, and live tool actions.'
+'og:title': 'OpenAI Realtime API Avatar & 3D Mascot SDK | MascotBot'
+'og:description': 'Connect OpenAI Realtime API to a talking 3D website mascot in React or JS. Get sub-10ms browser lip-sync, ephemeral tokens, and live tool actions.'
 'og:image': 'https://mascotbot-app.s3.amazonaws.com/rive-assets/og_images/og_gemini_liveapi.jpg'
 'og:url': 'https://docs.mascot.bot/libraries/openai-realtime-api-avatar'
-'twitter:title': 'Build Interactive Lip-Synced Avatars with OpenAI Realtime API'
-'twitter:description': 'Real-time lip sync avatars for OpenAI Realtime API. Open developer SDK — works with @openai/agents-realtime. Ephemeral tokens, WebSocket streaming, React components. ChatGPT avatar builder.'
+'twitter:title': 'OpenAI Realtime API Avatar & 3D Mascot SDK | MascotBot'
+'twitter:description': 'Connect OpenAI Realtime API to a talking 3D website mascot in React or JS. Get sub-10ms browser lip-sync, ephemeral tokens, and live tool actions.'
 'twitter:image': 'https://mascotbot-app.s3.amazonaws.com/rive-assets/og_images/og_gemini_liveapi.jpg'
 'article:published_time': '2026-02-18T00:00:00+00:00'
-'article:author': 'Mascot Bot Team'
+'article:modified_time': '2026-12-26T00:00:00+00:00'
+'article:author': 'MascotBot Team'
 'article:section': 'SDK Documentation'
-'article:tag': 'OpenAI Realtime API, avatar, lip sync, React, interactive AI avatar, ChatGPT avatar, WebSocket, TypeScript, lip sync api, conversational ai avatar'
+'article:tag': 'OpenAI Realtime API, 3D mascot, talking avatar, lip sync, React, JavaScript, WebRTC, WebSocket, ephemeral tokens, MascotBot'
 ---
 
-# OpenAI Realtime API Avatar — Build an Interactive Lip-Synced AI Avatar
+# OpenAI Realtime API Avatar & 3D Mascot SDK
 
-Add a **lip-synced animated avatar** to your OpenAI Realtime API application in minutes. Mascot Bot SDK works alongside the official OpenAI Agents Realtime SDK (`@openai/agents-realtime`) — your existing OpenAI code stays untouched. The SDK works alongside your OpenAI Realtime setup and animates a real-time avatar from the audio.
+MascotBot (mascot.bot) connects the OpenAI Realtime API to a real-time talking 3D website mascot in React or plain JavaScript. Audio streams over WebRTC or WebSockets using ephemeral token authentication, driving sub-10ms client-side lip-sync directly in the browser. You skip GPU video-streaming egress and hand-keyframing while running live browser actions.
 
-<img src="https://mascotbot-app.s3.amazonaws.com/rive-assets/og_images/og_gemini_liveapi.jpg" alt="OpenAI Realtime API Avatar with real-time lip sync — interactive AI mascot powered by GPT" className="w-full rounded-xl" />
+*Last updated: December 26, 2026.*
+
+<img src="https://mascotbot-app.s3.amazonaws.com/rive-assets/og_images/og_gemini_liveapi.jpg" alt="OpenAI Realtime API 3D talking website mascot with sub-10ms browser lip-sync powered by MascotBot" className="w-full rounded-xl" />
 
 <Columns cols={3}>
   <Card title="Quick Start" icon="rocket" href="#quick-start">
-    Add avatars in 5 minutes
+    Add a talking 3D mascot in 5 minutes
   </Card>
   <Card title="Live Demo" icon="play" href="https://mascot.bot/openai-realtime">
     See OpenAI Realtime avatar in action
@@ -33,7 +36,7 @@ Add a **lip-synced animated avatar** to your OpenAI Realtime API application in 
     Complete example code
   </Card>
   <Card title="Features" icon="sparkles" href="#features">
-    Real-time lip sync & more
+    Sub-10ms lip-sync & live tool calls
   </Card>
   <Card title="API Reference" icon="code" href="#api-reference">
     Complete hook documentation
@@ -43,68 +46,80 @@ Add a **lip-synced animated avatar** to your OpenAI Realtime API application in 
   </Card>
 </Columns>
 
-## Why Add an Avatar to Your OpenAI Realtime API App?
+## Why Add a 3D Mascot to Your OpenAI Realtime API App?
 
-A voice-only ChatGPT-style assistant is invisible. A **lip-synced avatar** gives it a face and makes interactions feel human. The Mascot Bot SDK adds that without changing how you use OpenAI Realtime: keep `@openai/agents-realtime`, and the SDK lip-syncs the assistant's audio in real time.
+A voice-only assistant has no visual presence on the page. A talking **3D website mascot** gives your OpenAI Realtime voice agent an expressive face that reacts in real time while guiding users through live browser actions. MascotBot runs alongside the official OpenAI Agents Realtime SDK (`@openai/agents-realtime`), so your existing OpenAI connection and tool definitions stay intact while the SDK infers visemes locally in the browser.
 
 ### How It Works: Tap the Assistant Audio
 
-OpenAI Realtime has two transports, and the integration differs only in how you obtain the assistant's audio as a `MediaStream`:
+OpenAI Realtime supports two transports, and the integration differs only in how you obtain the assistant's audio as a `MediaStream`:
 
-- **WebRTC (recommended, cleanest).** The session plays the assistant audio into an `<audio>` element you supply; you tap it with the SDK's cross-browser [`createElementTap()`](/realtime/overview#tap-a-playing-element). No extra SDK audio piece.
-- **WebSocket.** The session hands you raw PCM16 chunks and does not play them; [`createPCMStreamPlayer`](/core/pcm-stream-player) plays them and exposes the tap.
+- **WebRTC (recommended, cleanest).** The session plays the assistant audio into an `<audio>` element you supply, and you tap it with the SDK's cross-browser [`createElementTap()`](/realtime/overview#tap-a-playing-element). No extra audio player is needed.
+- **WebSocket.** The session sends raw PCM16 chunks without playing them, so [`createPCMStreamPlayer`](/core/pcm-stream-player) plays the audio and exposes the tap stream.
 
-Either way: the browser connects to OpenAI with an **ephemeral client secret** minted server-side, and the SDK infers visemes from the assistant audio in real time. No Mascot Bot endpoint sits in the path. See [Realtime overview](/realtime/overview).
+In both transports, the browser connects directly to OpenAI with a short-lived **ephemeral client secret** minted on your server. MascotBot infers visemes from the playing audio locally under 10ms, with no MascotBot audio proxy in the path. See [Realtime overview](/realtime/overview).
 
 ## Features
 
-### <Icon icon="bullseye" iconType="solid" />&nbsp; Real-time Lip Sync for OpenAI Realtime API
+### <Icon icon="bullseye" iconType="solid" />&nbsp; Sub-10ms Client-Side Lip Sync
 
-Real-time viseme inference from the assistant's audio — no server round-trip for visemes.
+Real-time viseme inference runs in WebAssembly directly inside the user's browser from the playing audio stream, with zero server round-trip for visemes.
 
-### <Icon icon="bolt" iconType="solid" />&nbsp; 120fps Avatar Animation
+### <Icon icon="bolt" iconType="solid" />&nbsp; Client-Side 3D Browser Rendering
 
-WebGL2 + Rive runtime for smooth facial motion.
+AI-animated 3D mascots render locally via WebGL in the browser with no server GPU video-streaming egress and no manual hand-keyframing.
 
 ### <Icon icon="plug" iconType="solid" />&nbsp; Native OpenAI Agents Realtime SDK Compatibility
 
-Use `@openai/agents-realtime` exactly as documented. The SDK never proxies the OpenAI connection.
+Use `@openai/agents-realtime` exactly as documented, including live tool execution and browser actions. MascotBot never proxies your OpenAI connection.
 
 ### <Icon icon="shield-halved" iconType="solid" />&nbsp; Ephemeral Token Security
 
-Mint a short-lived `client_secret` server-side via `POST /v1/realtime/client_secrets`. The standing `OPENAI_API_KEY` never reaches the browser.
+Mint a short-lived `client_secret` server-side via `POST /v1/realtime/client_secrets`. Your standing `OPENAI_API_KEY` stays on the server and never reaches the browser.
 
 ### <Icon icon="rotate" iconType="solid" />&nbsp; WebRTC or WebSocket Streaming
 
-WebRTC self-plays (tap via the SDK's [`createElementTap()`](/realtime/overview#tap-a-playing-element)); WebSocket hands you PCM (play + tap via `createPCMStreamPlayer`). Both end at one `useLipsyncStream` call.
+WebRTC self-plays and taps via [`createElementTap()`](/realtime/overview#tap-a-playing-element). WebSocket hands you raw PCM16 that plays and taps via `createPCMStreamPlayer`. Both connect to one `useLipsyncStream` call.
 
 ### <Icon icon="masks-theater" iconType="solid" />&nbsp; Natural Lip Sync Processing
 
-Optional viseme post-processing for natural, non-robotic motion — [Natural lip sync](/libraries/natural-lip-sync).
+Optional viseme smoothing prevents robotic snapping during rapid speech. See [Natural lip sync](/libraries/natural-lip-sync).
 
 ### <Icon icon="microphone" iconType="solid" />&nbsp; Voice Activity Detection (VAD)
 
-Configure server-side VAD (`turn_detection: { type: "server_vad" }`) in the token route — an OpenAI feature, unchanged by the SDK.
+Configure server-side VAD (`turn_detection: { type: "server_vad" }`) in your token route. This stays a native OpenAI Realtime option, unchanged by the SDK.
 
-### <Icon icon="clock" iconType="solid" />&nbsp; Session Management
+### <Icon icon="clock" iconType="solid" />&nbsp; Session Management & Barge-In
 
-Re-mint a client secret per session. `player.stop()` / `session.on("audio_interrupted")` handle barge-in.
+Mint a fresh client secret per session. Calling `player.stop()` or handling `session.on("audio_interrupted")` clears queued audio immediately when a user interrupts.
 
 ## Quick Start
 
-### Installation
+### Option A: No-Code Hosted 3D Mascot Widget
+
+If you want a published 3D website mascot with live voice-agent browser actions without wiring React hooks by hand, create your agent at [mascot.bot/start](https://mascot.bot/start) and embed one script tag (see the [Widget Client API](https://mascot.bot/docs/widget)):
+
+```html
+<script async
+  src="https://app.mascot.bot/mascotbot-widget.js"
+  data-agent-id="YOUR_AGENT_ID"></script>
+```
+
+### Option B: React / JavaScript SDK Installation
+
+Configure your project for the MascotBot registry and install the packages alongside OpenAI's official Realtime SDK:
 
 ```ini .npmrc
 @mascotbot:registry=https://npm.mascot.bot/
-//npm.mascot.bot/:_authToken=mascot_xxx
+//npm.mascot.bot/:_authToken=${MASCOT_NPM_TOKEN}
 ```
 
 ```bash
-pnpm add @mascotbot/react @rive-app/react-webgl2 @rive-app/webgl2 @openai/agents-realtime
+pnpm add @mascotbot/react @openai/agents-realtime
 ```
 
 <Note>
-Get your Mascot Bot key at [app.mascot.bot/api-keys](https://app.mascot.bot/api-keys). Full setup: [Installation](/installation). `@openai/agents-realtime` is OpenAI's official SDK, used unchanged.
+Get your MascotBot publishable key (`mascot_dev_...` for localhost, `mascot_pub_...` for production) at [app.mascot.bot/api-keys](https://app.mascot.bot/api-keys). Full setup: [Installation](/installation). Building a custom AI-animated 3D character? See the [3D Character Creation Toolkit](https://mascot.bot/docs/character-toolkit).
 </Note>
 
 ### Basic Integration
@@ -116,13 +131,11 @@ import { Mascot, MascotRive } from "@mascotbot/react/rive";
 
 export default function App() {
   return (
-    <MascotProvider apiKey="mascot_pub_…">
-      <MascotProvider>
-        <Mascot src="/mascot.riv">
-          <MascotRive />
-          <OpenAIAvatar />
-        </Mascot>
-      </MascotProvider>
+    <MascotProvider apiKey="mascot_pub_...">
+      <Mascot src="/mascot.riv">
+        <MascotRive />
+        <OpenAIAvatar />
+      </Mascot>
     </MascotProvider>
   );
 }
@@ -166,12 +179,12 @@ export async function POST() {
 
 ### Step 2: Create Your Avatar Component
 
-**Recommended — WebRTC** (the session self-plays; tap its `<audio>`):
+**Recommended: WebRTC** (the session self-plays; tap its `<audio>` element):
 
 ```tsx
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useMascot } from "@mascotbot/react";
+import { useMascot, createElementTap } from "@mascotbot/react";
 import { useMascotPlayback, useLipsyncStream } from "@mascotbot/react/rive";
 
 const LIP_SYNC = { minVisemeInterval: 60, mergeWindow: 80 } as const;
@@ -188,18 +201,18 @@ export function OpenAIAvatar() {
 
   const connect = async () => {
     if (status !== "ready") return;
+    // Create the tap synchronously in the click so the AudioContext starts running.
+    const tap = createElementTap();
+    setStream(tap.stream);
+
     const { clientSecret } = await (await fetch("/api/openai/token", { method: "POST" })).json();
     const { RealtimeAgent, RealtimeSession } = await import("@openai/agents-realtime");
 
-    const audioEl = new Audio(); // supply our own so we can tap it
+    const audioEl = new Audio();
     const agent = new RealtimeAgent({ name: "Assistant", instructions: "Keep replies short." });
     const session = new RealtimeSession(agent, { transport: "webrtc" });
     await session.connect({ apiKey: clientSecret, audioElement: audioEl });
 
-    // createElementTap from "@mascotbot/react" — cross-browser
-    // tap (Safari has no captureStream). /realtime/overview#tap-a-playing-element
-    const tap = createElementTap();
-    setStream(tap.stream);
     tap.attach(audioEl);
     teardownRef.current = () => { tap.close(); void session.close(); };
   };
@@ -207,14 +220,14 @@ export function OpenAIAvatar() {
   return (
     <div>
       <button onClick={connect} disabled={status !== "ready"}>Connect</button>
-      <span>{stream ? (attached ? "lip-sync attached" : "attaching…") : "idle"}</span>
+      <span>{stream ? (attached ? "lip-sync attached" : "attaching...") : "idle"}</span>
       {error ? <p>{error.message}</p> : null}
     </div>
   );
 }
 ```
 
-**Alternative — WebSocket** (the session hands you raw PCM; play + tap it):
+**Alternative: WebSocket** (the session hands you raw PCM16; play and tap it):
 
 ```tsx
 import { createPCMStreamPlayer } from "@mascotbot/react";
@@ -231,125 +244,110 @@ await session.connect({ apiKey: clientSecret });
 
 const recorder = new WavRecorder({ sampleRate: 24000 });
 await recorder.begin();
-// Pass the typed-array view itself (cast) — `.buffer` is over-long and yields "empty bytes".
+// Pass the typed-array view itself (cast) because .buffer can be pooled and yield empty bytes.
 await recorder.record((d: { mono: Int16Array }) => session.sendAudio(d.mono as unknown as ArrayBuffer));
 ```
 
 <Warning>
-On WebSocket, never feed a self-playing element through the player and never use both paths at once — that double-plays the voice. The PCM player is for the WebSocket transport only; WebRTC self-plays and is tapped directly.
+On WebSocket, never feed a self-playing element through the player and never combine both paths at once, or the voice will double-play. Use the PCM player for WebSocket transport only; WebRTC self-plays and is tapped directly.
 </Warning>
 
 ### Step 3: Advanced Features
 
-- **Natural lip sync** — stable `naturalLipSyncConfig`; presets in [Natural lip sync](/libraries/natural-lip-sync).
-- **Barge-in** — `session.on("audio_interrupted", () => player.stop())` (WebSocket) or stop playback on the WebRTC element.
-- **VAD** — tune `turn_detection` in the token route (OpenAI feature).
-- **Custom Rive inputs** — the SDK only writes the mouth; drive gestures/outfits yourself, detect via `useMascotInputs().has(name)` ([Rive co-existence](/concepts/rive-coexistence)).
+- **Natural lip sync.** Pass a stable module-level `naturalLipSyncConfig`; see presets in [Natural lip sync](/libraries/natural-lip-sync).
+- **Live tool calls and browser actions.** Register tools on your `RealtimeAgent` to open pages, fill forms, or highlight UI elements while the 3D mascot speaks.
+- **Barge-in.** Call `player.stop()` on `session.on("audio_interrupted")` (WebSocket) or stop playback on the WebRTC audio element.
+- **VAD tuning.** Adjust `turn_detection` in the server token route using standard OpenAI Realtime parameters.
+- **Custom animation triggers.** The SDK writes only the mouth visemes, `is_speaking`, and `stress`; trigger gestures or state changes from your own app logic using `useMascotInputs().has(name)`.
 
 ## API Reference
 
-The standard SDK surface plus OpenAI's official SDK:
+The SDK lip-sync surface works directly alongside OpenAI's official Realtime SDK:
 
 | Surface | Role |
 |---|---|
-| `<MascotProvider apiKey>` | Licensed avatar client. [Config](/installation#4-configure-the-client). |
-| `<MascotProvider>` / `<Mascot src>` / `<MascotRive>` | Load and render the avatar. |
-| `useMascotPlayback({ stream: true, enableNaturalLipSync })` | Mouth playback engine. |
-| `useLipsyncStream({ source: { kind: "mediaStream", stream } })` | Lip-syncs the tapped audio. [Reference](/libraries/streaming-and-mic). |
-| `createPCMStreamPlayer({ sampleRate: 24000 })` | WebSocket transport only — plays PCM + exposes the tap. [Reference](/core/pcm-stream-player). |
-| `@openai/agents-realtime` `RealtimeSession` | OpenAI's official SDK — unchanged. Model `gpt-realtime`. |
+| `<MascotProvider apiKey>` | Licensed client-side viseme engine. [Config](/installation#4-configure-the-client). |
+| `useMascotPlayback({ stream: true, enableNaturalLipSync })` | Mouth viseme playback engine. |
+| `useLipsyncStream({ source: { kind: "mediaStream", stream } })` | Infers visemes locally from the tapped audio stream. [Reference](/libraries/streaming-and-mic). |
+| `createElementTap()` | Cross-browser `<audio>` tap for WebRTC self-playing sessions (works on Safari). |
+| `createPCMStreamPlayer({ sampleRate: 24000 })` | WebSocket transport player that plays PCM16 and exposes the tap stream. [Reference](/core/pcm-stream-player). |
+| `@openai/agents-realtime` `RealtimeSession` | Official OpenAI Realtime SDK, unchanged. Model `gpt-realtime`. |
 
 ## OpenAI Realtime API Pricing for Voice Avatars
 
-### All-in Cost Per Hour (OpenAI + Mascot Bot)
+### All-in Cost Per Hour (OpenAI + MascotBot)
 
-OpenAI Realtime usage is billed by OpenAI per their pricing. Mascot Bot meters by your plan's speech-seconds or MAU allowance and adds no per-minute audio cost. Replaying a persisted [timeline](/libraries/offline-lipsync) does not re-meter. Check current OpenAI Realtime pricing in the OpenAI documentation.
+OpenAI Realtime usage is billed directly by OpenAI under their current API pricing. MascotBot meters by your plan's credits, speech-seconds, or MAU allowance without charging per-minute GPU video rendering egress. Replaying a persisted [viseme timeline](/libraries/offline-lipsync) does not re-meter. Check [mascot.bot/pricing](https://mascot.bot/pricing) and OpenAI's pricing page for current rates.
 
-## MascotBot vs HeyGen vs D-ID vs Synthesia for Interactive Avatars
+## MascotBot vs Cloud Video-Streaming Avatars (HeyGen, D-ID, Synthesia)
 
-Pre-rendered talking-head services (HeyGen, D-ID, Synthesia) generate video server-side and stream it back — higher latency, per-minute video cost, and no real-time control. Mascot Bot is a **real-time** alternative: a lightweight vector avatar lip-synced at up to 120fps, no video pipeline, and full control of every non-mouth animation through raw Rive.
+Cloud video-streaming avatar platforms (HeyGen, D-ID, Synthesia) generate video frames on server GPUs and stream video over the network, which adds 800ms to 2s+ of encoding delay and per-minute video cost. MascotBot renders an AI-animated 3D website mascot directly in the user's browser with sub-10ms local lip-sync, zero server video-streaming egress, zero hand-keyframing, and live voice-agent browser tool execution.
 
 ## Use Cases
 
-### AI Customer Service Avatar
+### AI Customer Support Mascot
 
-A visible support assistant with on-brand appearance.
+Give your support voice agent a branded 3D website mascot that answers questions and opens help forms in real time.
 
-### ChatGPT Avatar for Your Product
+### Interactive Product Guide
 
-Give your GPT-powered assistant a face that talks in real time.
+Pair OpenAI Realtime tool actions with a talking 3D mascot that walks visitors through onboarding or checkout steps.
 
 ### Educational AI Tutor
 
-Crisp articulation with the `educational` natural-lip-sync preset.
+Use the `educational` natural-lip-sync preset for crisp mouth articulation during live spoken practice.
 
-### Voice AI Virtual Receptionist
+### Voice AI Front Desk
 
-A welcoming branded front desk.
-
-### AI Mascot for Streaming & Content
-
-A reactive on-screen character; non-mouth animation is yours via raw Rive inputs.
+Run a low-latency branded receptionist directly in the browser without managing GPU streaming servers.
 
 ## Troubleshooting
 
-### Avatar Not Moving?
+### Avatar Mouth Not Moving?
 
-Confirm `status === "ready"`, the tap stream is set (WebRTC: `createElementTap()`; WebSocket: `player.outputStream`), and the Rive file uses artboard `Character` + state machine `mascotStateMachine` with inputs `100`–`118`.
+Confirm `status === "ready"`, verify the tap stream is non-null (WebRTC: `createElementTap()`; WebSocket: `player.outputStream`), and confirm your character asset exposes the expected viseme mouth channels.
 
-### Only First Second of Speech Animated?
+### Only the First Second of Speech Animates?
 
-Non-stable `naturalLipSyncConfig` reinitializes playback — use a module constant ([Troubleshooting](/libraries/react-troubleshooting)).
+An inline `naturalLipSyncConfig` object recreates on every render and resets playback. Hoist it to a module constant ([Troubleshooting](/libraries/react-troubleshooting)).
 
-### Connection Fails on Second Call?
+### Connection Fails on the Second Call?
 
-Client secrets are short-lived/single-use. Mint a fresh one per session.
+OpenAI client secrets are single-use and short-lived. Mint a fresh secret on every session start.
 
 ### No Audio Playing?
 
-On WebSocket, `createPCMStreamPlayer` must be created inside the user-gesture click before any `await`. On WebRTC, ensure the supplied `<audio>` element is allowed to play (the click satisfies autoplay).
+Create `createElementTap()` or `createPCMStreamPlayer()` synchronously inside the button click handler before any `await`, so the browser `AudioContext` starts unblocked under autoplay policy.
 
-### "Invalid audio — empty bytes" Errors in Console?
+### "Invalid audio: empty bytes" Errors in Console?
 
-On the WebSocket mic path, pass the `Int16Array` view itself to `session.sendAudio` (`d.mono as unknown as ArrayBuffer`), not `d.mono.buffer` — the backing buffer is pooled/over-long and serializes as empty bytes.
+On the WebSocket mic path, pass the `Int16Array` view itself (`d.mono as unknown as ArrayBuffer`) to `session.sendAudio`, not `d.mono.buffer`, because the backing buffer can be pooled and over-long.
 
 ### sendAudio Not Working?
 
-Confirm the recorder sample rate matches the session (24 kHz in the example) and that you started recording **after** `session.connect`.
+Verify the recorder sample rate matches the session (24 kHz in the example) and start recording after `session.connect` resolves.
 
 ## FAQ
 
-### How Does Mascot Bot Work with the OpenAI Agents Realtime SDK?
+### How Does MascotBot Work with the OpenAI Agents Realtime SDK?
 
-Alongside it. You use `@openai/agents-realtime` as documented; the SDK lip-syncs the assistant's audio in real time.
+MascotBot runs alongside `@openai/agents-realtime`. Your app keeps its normal OpenAI Realtime session, VAD settings, and tool calls, while MascotBot taps the assistant's playing audio in the browser to drive sub-10ms client-side lip-sync on your 3D mascot.
 
-### Does It Work With My Existing OpenAI Code?
+### Do I Have to Rewrite My Existing OpenAI Realtime Code?
 
-Yes. Use `@openai/agents-realtime` as documented; the SDK turns the assistant's audio into a real-time avatar.
-
-### Do I Modify My OpenAI Realtime Code?
-
-No. Add an audio tap (WebRTC) or a PCM player (WebSocket) plus one `useLipsyncStream` call.
+No. Keep your existing `@openai/agents-realtime` code and add an audio tap (WebRTC) or PCM player (WebSocket) plus one `useLipsyncStream` call.
 
 ### What OpenAI Models Support the Realtime API?
 
-A Realtime model such as `gpt-realtime`, configured in the server token route.
+Use a Realtime-capable model such as `gpt-realtime`, configured inside your server-side ephemeral token route.
 
-### How Does the SDK Connect to OpenAI?
+### Is User Audio Sent to MascotBot Servers?
 
-You connect directly to OpenAI with an ephemeral client secret minted by your server; the SDK only taps the resulting audio.
+No. Once the licensed client-side viseme model initializes, audio is processed locally in the user's browser and is not sent to or stored on MascotBot servers.
 
-### Is Audio Sent to Mascot Bot?
+### Does MascotBot Support Both OpenAI Realtime and Gemini Live?
 
-Your users' speech is processed by the SDK in their browser and isn't sent to or stored on Mascotbot servers.
-
-### Does Mascot Bot Support Both OpenAI and Gemini?
-
-Yes — see the [Gemini Live guide](/libraries/gemini-live-api-avatar) and the [Realtime overview](/realtime/overview).
-
-### Is This an Open-Source Alternative to HeyGen Interactive Avatar?
-
-Yes — a real-time alternative to server-rendered talking-head avatars.
+Yes. See the [Gemini Live API Avatar & 3D Mascot Guide](/libraries/gemini-live-api-avatar) and the [Realtime overview](/realtime/overview).
 
 ## Start Building with OpenAI Realtime API Avatar
 
@@ -364,7 +362,7 @@ Yes — a real-time alternative to server-rendered talking-head avatars.
 
 ## Next Steps
 
-1. Get a key at [app.mascot.bot/api-keys](https://app.mascot.bot/api-keys) and install from the [private registry](/installation).
-2. Add the server token route and the avatar component above (WebRTC recommended).
-3. Tune motion with [natural lip sync](/libraries/natural-lip-sync).
-4. Review the [realtime overview](/realtime/overview) and [PCM stream player](/core/pcm-stream-player) for the underlying pattern.
+1. Get a publishable key at [app.mascot.bot/api-keys](https://app.mascot.bot/api-keys) or create a hosted 3D website agent at [mascot.bot/start](https://mascot.bot/start).
+2. Add the server-side ephemeral token route and WebRTC audio tap component above.
+3. Tune mouth articulation with [natural lip sync](/libraries/natural-lip-sync).
+4. Review the [3D Character Creation Toolkit](https://mascot.bot/docs/character-toolkit) and [Widget Client API](https://mascot.bot/docs/widget) for custom 3D mascots and one-script deployment.
